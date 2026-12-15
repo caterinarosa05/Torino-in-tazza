@@ -1,0 +1,146 @@
+:root {
+  --colore-testo: #26352d;
+  --colore-sfondo: #faf7f0;
+  --colore-accento: #315c46;
+  --colore-accento-hover: #234532;
+  --colore-scheda: #ffffff;
+  --font-principale: Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--colore-testo);
+  background: var(--colore-sfondo);
+  font-family: var(--font-principale);
+  line-height: 1.6;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 5%;
+  border-bottom: 1px solid #ded9cf;
+}
+
+.logo {
+  color: var(--colore-accento);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+nav a {
+  padding: 0.5rem 0.75rem;
+  color: var(--colore-testo);
+  text-decoration: none;
+  border-radius: 0.4rem;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: #ffffff;
+  background: var(--colore-accento);
+}
+
+a:focus-visible {
+  outline: 3px solid #b45b27;
+  outline-offset: 3px;
+}
+
+.contenuto {
+  width: min(100% - 2rem, 68rem);
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.hero {
+  max-width: 48rem;
+  padding: 3rem 0;
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  color: var(--colore-accento);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.1;
+}
+
+.hero p {
+  max-width: 40rem;
+}
+
+.soprattitolo {
+  font-weight: 700;
+}
+
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.pulsante {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  color: #ffffff;
+  background: var(--colore-accento);
+  border-radius: 0.4rem;
+  text-decoration: none;
+}
+
+.pulsante:hover {
+  background: var(--colore-accento-hover);
+}
+
+.pulsante-secondario {
+  color: var(--colore-accento);
+  background: transparent;
+  border: 1px solid var(--colore-accento);
+}
+
+.pulsante-secondario:hover {
+  color: #ffffff;
+  background: var(--colore-accento);
+}
+
+.scheda {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  background: var(--colore-scheda);
+  border: 1px solid #ded9cf;
+  border-radius: 0.75rem;
+}
+
+.site-footer {
+  padding: 1rem 5%;
+  border-top: 1px solid #ded9cf;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav a {
+    padding: 0.45rem 0.55rem;
+  }
+}
