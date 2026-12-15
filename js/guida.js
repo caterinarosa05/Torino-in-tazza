@@ -1,4 +1,4 @@
-const csvUrl = "https://docs.goohttps://docs.google.com/spreadsheets/d/e/2PACX-1vSPOQpWCRp_ecJB8-Hws8wBr2rMk5nKTr47yJD1PgXQzci6rWGvwf76CilGsBC5JJOlZKYJyCWQEm3L/pubhtmlgle.com/spreadsheets/d/e/2PACX-1vSPOQpWCRp_ecJB8-Hws8wBr2rMk5nKTr47yJD1PgXQzci6rWGvwf76CilGsBC5JJOlZKYCWQEm3L/pub?output=csv";
+const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPOQpWCRp_ecJB8-Hws8wBr2rMk5nKTr47yJD1PgXQzci6rWGvwf76CilGsBC5JJOlZKYJyCWQEm3L/pub?output=csv";
 
 const stato = document.getElementById("stato-dati");
 const elenco = document.getElementById("elenco-locali");
