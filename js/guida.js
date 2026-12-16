@@ -38,9 +38,30 @@ function creaScheda(locale) {
   const scheda = document.createElement("article");
   scheda.className = "locale-card";
 
+  const percorsoFoto = String(locale.immagine ?? "").trim();
+
+  if (percorsoFoto) {
+    const foto = document.createElement("img");
+    foto.className = "locale-card__foto";
+    foto.src = percorsoFoto;
+    foto.alt =
+      String(locale.alt_immagine ?? "").trim() ||
+      "Immagine illustrativa di tè";
+    foto.loading = "lazy";
+    foto.decoding = "async";
+
+    // Se il percorso è sbagliato o il file manca, nasconde l'immagine rotta.
+    foto.onerror = () => foto.remove();
+
+    scheda.appendChild(foto);
+  }
+
+  const contenuto = document.createElement("div");
+  contenuto.className = "locale-card__contenuto";
+
   const nome = document.createElement("h3");
   nome.textContent = String(locale.nome ?? "").trim();
-  scheda.appendChild(nome);
+  contenuto.appendChild(nome);
 
   const campi = [
     ["Categoria", locale.categoria],
@@ -55,15 +76,18 @@ function creaScheda(locale) {
     if (testo) {
       const paragrafo = document.createElement("p");
       paragrafo.textContent = `${etichetta}: ${testo}`;
-      scheda.appendChild(paragrafo);
+      contenuto.appendChild(paragrafo);
     }
   }
 
-  mostraLink(scheda, locale.url_sito, "Visita il sito del locale");
-  mostraLink(scheda, locale.fonte_url, "Fonte delle informazioni");
+  mostraLink(contenuto, locale.url_sito, "Visita il sito del locale");
+  mostraLink(contenuto, locale.fonte_url, "Fonte delle informazioni");
+
+  scheda.appendChild(contenuto);
 
   return scheda;
 }
+
 
 function applicaFiltri() {
   const testoCercato = normalizza(ricerca.value);
