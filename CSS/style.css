@@ -338,7 +338,7 @@ select:focus-visible {
 .hero-home h1 {
   max-width: 12ch;
   margin: 0 0 1rem;
-  color: #ffffff;
+  color: #e84a8a;
   font-size: clamp(3rem, 10vw, 7rem);
   letter-spacing: 0.04em;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
@@ -472,4 +472,14 @@ header .logo {
 .bottone-verde:hover {
   background-color: #1a535c;
   color: #faf7f0;
+}
+.pagina-home main,
+.pagina-storia main {
+  margin-top: 0;
+  padding-top: 0.75rem;
+}
+
+.pagina-home main > :first-child,
+.pagina-storia main > :first-child {
+  margin-top: 0;
 }
