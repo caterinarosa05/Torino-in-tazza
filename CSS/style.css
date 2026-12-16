@@ -1,8 +1,8 @@
 :root {
   --colore-testo: #26352d;
   --colore-sfondo: #faf7f0;
-  --colore-verde: #315c46;
-  --colore-verde-scuro: #234532;
+  --colore-verde: #1a535c;
+  --colore-verde-scuro: #90e39a;
   --colore-pallido: #e9efe8;
   --colore-scheda: #ffffff;
   --colore-bordo: #ded9cf;
@@ -436,4 +436,12 @@ select:focus-visible {
   .locale-card__foto {
     width: 84px;
   }
+}
+.nota-immagini {
+  margin: 2rem 0;
+  padding: 1rem;
+  border-left: 4px solid #315c46;
+  background: #f1ede3;
+  color: #26382e;
+  font-size: 0.95rem;
 }
