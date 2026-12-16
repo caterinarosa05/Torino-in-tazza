@@ -445,3 +445,31 @@ select:focus-visible {
   color: #26382e;
   font-size: 0.95rem;
 }
+/* Logo in alto a sinistra */
+.logo {
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Riduce lo spazio fra la barra di navigazione e il contenuto */
+main {
+  padding-top: 0.75rem;
+}
+
+main h1 {
+  margin-top: 0;
+}
+header .logo {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+}
+.bottone-verde {
+  background-color: #90e39a;
+  color: #1a535c;
+  border: 1px solid #1a535c;
+}
+
+.bottone-verde:hover {
+  background-color: #1a535c;
+  color: #faf7f0;
+}
