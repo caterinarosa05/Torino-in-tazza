@@ -57,4 +57,8 @@ erDiagram
         number longitudine
         string url\_sito
         string fonte\_url
+        string immagine
     }
+
+| `immagine` | stringa, opzionale | Percorso relativo della foto nel progetto | `img/locali/tazza1.jpg` |
+
