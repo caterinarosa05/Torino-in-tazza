@@ -2,16 +2,26 @@ const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPOQpWCRp_ecJB8
 
 const stato = document.getElementById("stato-dati");
 const elenco = document.getElementById("elenco-locali");
+const ricerca = document.getElementById("ricerca-locali");
+const filtroCategoria = document.getElementById("filtro-categoria");
+
+let tuttiILocali = [];
+
+function normalizza(valore) {
+  return String(valore ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLocaleLowerCase("it");
+}
 
 function mostraLink(contenitore, valore, testo) {
   if (!valore) return;
 
   try {
-    const url = new URL(valore.trim());
+    const url = new URL(String(valore).trim());
 
-    if (url.protocol !== "https:" && url.protocol !== "http:") {
-      return;
-    }
+    if (url.protocol !== "https:" && url.protocol !== "http:") return;
 
     const link = document.createElement("a");
     link.href = url.href;
@@ -29,7 +39,7 @@ function creaScheda(locale) {
   scheda.className = "locale-card";
 
   const nome = document.createElement("h3");
-  nome.textContent = locale.nome.trim();
+  nome.textContent = String(locale.nome ?? "").trim();
   scheda.appendChild(nome);
 
   const campi = [
@@ -40,9 +50,11 @@ function creaScheda(locale) {
   ];
 
   for (const [etichetta, valore] of campi) {
-    if (valore && valore.trim()) {
+    const testo = String(valore ?? "").trim();
+
+    if (testo) {
       const paragrafo = document.createElement("p");
-      paragrafo.textContent = `${etichetta}: ${valore.trim()}`;
+      paragrafo.textContent = `${etichetta}: ${testo}`;
       scheda.appendChild(paragrafo);
     }
   }
@@ -50,8 +62,47 @@ function creaScheda(locale) {
   mostraLink(scheda, locale.url_sito, "Visita il sito del locale");
   mostraLink(scheda, locale.fonte_url, "Fonte delle informazioni");
 
-  elenco.appendChild(scheda);
+  return scheda;
 }
+
+function applicaFiltri() {
+  const testoCercato = normalizza(ricerca.value);
+  const categoriaScelta = normalizza(filtroCategoria.value);
+
+  const localiFiltrati = tuttiILocali.filter((locale) => {
+    const testoLocale = normalizza([
+      locale.nome,
+      locale.categoria,
+      locale.indirizzo,
+      locale.descrizione
+    ].join(" "));
+
+    const corrispondeTesto =
+      !testoCercato || testoLocale.includes(testoCercato);
+
+    const corrispondeCategoria =
+      !categoriaScelta ||
+      normalizza(locale.categoria) === categoriaScelta;
+
+    return corrispondeTesto && corrispondeCategoria;
+  });
+
+  elenco.replaceChildren();
+
+  for (const locale of localiFiltrati) {
+    elenco.appendChild(creaScheda(locale));
+  }
+
+  if (localiFiltrati.length === 0) {
+    stato.textContent = "Nessun locale corrisponde alla ricerca.";
+  } else {
+    stato.textContent =
+      `Mostrati ${localiFiltrati.length} di ${tuttiILocali.length} locali.`;
+  }
+}
+
+ricerca.addEventListener("input", applicaFiltri);
+filtroCategoria.addEventListener("change", applicaFiltri);
 
 if (!window.Papa) {
   stato.textContent = "Non riesco a caricare la libreria per leggere i dati.";
@@ -64,26 +115,23 @@ if (!window.Papa) {
     skipEmptyLines: true,
 
     complete: function (risultato) {
-      const locali = risultato.data.filter(function (riga) {
+      tuttiILocali = risultato.data.filter((riga) => {
         return riga.id && riga.id.trim() && riga.nome && riga.nome.trim();
       });
 
-      if (locali.length === 0) {
+      if (tuttiILocali.length === 0) {
         stato.textContent =
-          "Non ci sono ancora locali da mostrare. Controlla che il foglio abbia righe compilate dopo le intestazioni.";
+          "Non ci sono locali da mostrare. Controlla le intestazioni e le righe del foglio.";
         return;
       }
 
-      stato.textContent = `Locali caricati: ${locali.length}.`;
-
-      for (const locale of locali) {
-        creaScheda(locale);
-      }
+      applicaFiltri();
     },
 
     error: function () {
       stato.textContent =
-        "Non riesco a caricare i dati. La pagina resta utilizzabile; controlla il link CSV o riprova più tardi.";
+        "Non riesco a caricare i dati. Controlla il link CSV o riprova più tardi.";
     }
   });
 }
+
