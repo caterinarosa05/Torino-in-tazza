@@ -38,23 +38,40 @@ function creaScheda(locale) {
   const scheda = document.createElement("article");
   scheda.className = "locale-card";
 
-  const percorsoFoto = String(locale.immagine ?? "").trim();
+  const valoreFoto = String(locale.immagine ?? "").trim();
+  let percorsoFoto;
 
-  if (percorsoFoto) {
-    const foto = document.createElement("img");
-    foto.className = "locale-card__foto";
-    foto.src = percorsoFoto;
-    foto.alt =
-      String(locale.alt_immagine ?? "").trim() ||
-      "Immagine illustrativa di tè";
-    foto.loading = "lazy";
-    foto.decoding = "async";
-
-    // Se il percorso è sbagliato o il file manca, nasconde l'immagine rotta.
-    foto.onerror = () => foto.remove();
-
-    scheda.appendChild(foto);
+  if (!valoreFoto) {
+    percorsoFoto = "./img/locali/placeholder.jpg";
+  } else if (/^https?:\/\//i.test(valoreFoto)) {
+    percorsoFoto = valoreFoto;
+  } else {
+    const percorsoPulito = valoreFoto.replace(/^\.?\//, "");
+    percorsoFoto = percorsoPulito.includes("/")
+      ? `./${percorsoPulito}`
+      : `./img/locali/${percorsoPulito}`;
   }
+
+  const foto = document.createElement("img");
+  foto.className = "locale-card__foto";
+  foto.src = percorsoFoto;
+  foto.alt =
+    String(locale.alt_immagine ?? "").trim() ||
+    "Immagine illustrativa di tè";
+  foto.loading = "lazy";
+  foto.decoding = "async";
+
+  foto.onerror = () => {
+    if (foto.dataset.placeholder === "true") {
+      foto.remove();
+      return;
+    }
+
+    foto.dataset.placeholder = "true";
+    foto.src = "./img/locali/placeholder.jpg";
+  };
+
+  scheda.appendChild(foto);
 
   const contenuto = document.createElement("div");
   contenuto.className = "locale-card__contenuto";
@@ -84,11 +101,8 @@ function creaScheda(locale) {
   mostraLink(contenuto, locale.fonte_url, "Fonte delle informazioni");
 
   scheda.appendChild(contenuto);
-
   return scheda;
 }
-
-
 function applicaFiltri() {
   const testoCercato = normalizza(ricerca.value);
   const categoriaScelta = normalizza(filtroCategoria.value);
