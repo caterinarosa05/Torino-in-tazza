@@ -483,3 +483,118 @@ header .logo {
 .pagina-storia main > :first-child {
   margin-top: 0;
 }
+.testo-home,
+.testo-extra {
+  max-width: 68ch;
+  line-height: 1.7;
+}
+
+.testo-home p,
+.testo-extra p {
+  margin: 0 0 1rem;
+}
+
+.testo-extra {
+  margin-block: 2rem;
+}
+
+.testo-extra h2 {
+  margin-block: 1.75rem 0.65rem;
+}
+
+body.pagina-storia main.contenuto li {
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+#elenco-locali {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  gap: 1rem;
+}
+
+#elenco-locali .locale-card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+#elenco-locali .locale-card__contenuto {
+  min-width: 0;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.contenuto {
+  width: calc(100% - 2rem);
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.filtri-guida {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.filtri-guida > div {
+  min-width: 0;
+}
+
+.filtri-guida input,
+.filtri-guida select {
+  width: 100%;
+  max-width: 100%;
+}
+
+.griglia-schede {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.griglia-schede > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .filtri-guida {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Schede guida: il testo occupa lo spazio disponibile anche senza foto */
+#elenco-locali .locale-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+#elenco-locali .locale-card__foto {
+  flex: 0 0 88px;
+  width: 88px;
+}
+
+#elenco-locali .locale-card__contenuto {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 420px) {
+  #elenco-locali .locale-card__foto {
+    flex-basis: 84px;
+    width: 84px;
+  }
+}
+
