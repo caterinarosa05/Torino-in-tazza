@@ -38,19 +38,15 @@ function creaScheda(locale) {
   const scheda = document.createElement("article");
   scheda.className = "locale-card";
 
-  const valoreFoto = String(locale.immagine ?? "").trim();
-  let percorsoFoto;
 
-  if (!valoreFoto) {
-    percorsoFoto = "./img/locali/placeholder.jpg";
-  } else if (/^https?:\/\//i.test(valoreFoto)) {
-    percorsoFoto = valoreFoto;
-  } else {
-    const percorsoPulito = valoreFoto.replace(/^\.?\//, "");
-    percorsoFoto = percorsoPulito.includes("/")
-      ? `./${percorsoPulito}`
-      : `./img/locali/${percorsoPulito}`;
-  }
+const valoreFoto = String(locale.immagine ?? "").trim();
+
+const nomeFile = valoreFoto.split(/[\\/]/).pop();
+
+const percorsoFoto = /^https?:\/\//i.test(valoreFoto)
+  ? valoreFoto
+  : `./img/${nomeFile || "placeholder.jpg"}`;
+
 
   const foto = document.createElement("img");
   foto.className = "locale-card__foto";
@@ -68,7 +64,7 @@ function creaScheda(locale) {
     }
 
     foto.dataset.placeholder = "true";
-    foto.src = "./img/locali/placeholder.jpg";
+    foto.src = "./img/placeholder.jpg";
   };
 
   scheda.appendChild(foto);
